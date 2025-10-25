@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task - Todoist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{layout :: navbar}"></div>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h4><i class="bi bi-plus-square"></i> Create New Task</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" action="/tasks/create" th:object="${task}">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Title</label>
+                                <input type="text" class="form-control" id="title" th:field="*{title}" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" th:field="*{description}" rows="4"></textarea>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="board" class="form-label">Board</label>
+                                    <select class="form-select" id="board" name="boardId" required onchange="loadColumns(this.value)">
+                                        <option value="">Select a board</option>
+                                        <option th:each="board : ${boards}"
+                                                th:value="${board.id}"
+                                                th:text="${board.name}"
+                                                th:selected="${task.board != null && task.board.id == board.id}">Board</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="column" class="form-label">Column</label>
+                                    <select class="form-select" id="column" name="columnId" required>
+                                        <option value="">Select board first</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="priority" class="form-label">Priority</label>
+                                    <select class="form-select" id="priority" th:field="*{priority}">
+                                        <option th:each="priority : ${priorities}"
+                                                th:value="${priority}"
+                                                th:text="${priority}">Priority</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="assignedUser" class="form-label">Assign To</label>
+                                    <select class="form-select" id="assignedUser" name="assignedUserId">
+                                        <option value="">Unassigned</option>
+                                        <option th:each="u : ${users}"
+                                                th:value="${u.id}"
+                                                th:text="${u.fullName}">User</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="dueDate" class="form-label">Due Date</label>
+                                <input type="datetime-local" class="form-control" id="dueDate" name="dueDate">
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="javascript:history.back()" class="btn btn-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-primary">Create Task</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple column loading - in production you'd use AJAX
+        document.addEventListener('DOMContentLoaded', function() {
+            const boardSelect = document.getElementById('board');
+            if (boardSelect.value) {
+                loadColumns(boardSelect.value);
+            }
+        });
+
+        function loadColumns(boardId) {
+            // This is a placeholder - you'd implement AJAX call here
+            // For now, just enable the select
+            document.getElementById('column').disabled = !boardId;
+        }
+    </script>
+</body>
+</html>
+
