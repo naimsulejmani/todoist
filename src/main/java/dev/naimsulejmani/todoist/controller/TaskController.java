@@ -6,6 +6,7 @@ import dev.naimsulejmani.todoist.domain.TaskPriority;
 import dev.naimsulejmani.todoist.domain.User;
 import dev.naimsulejmani.todoist.service.BoardColumnService;
 import dev.naimsulejmani.todoist.service.BoardService;
+import dev.naimsulejmani.todoist.service.TaskCommentService;
 import dev.naimsulejmani.todoist.service.TaskService;
 import dev.naimsulejmani.todoist.service.UserService;
 import jakarta.servlet.http.HttpSession;
@@ -27,6 +28,7 @@ public class TaskController {
     private final BoardService boardService;
     private final BoardColumnService boardColumnService;
     private final UserService userService;
+    private final TaskCommentService taskCommentService;
 
     @GetMapping
     public String list(HttpSession session, Model model) {
@@ -143,6 +145,8 @@ public class TaskController {
         model.addAttribute("columns", boardColumnService.findByBoardId(task.getBoard().getId()));
         model.addAttribute("users", userService.findAllActive());
         model.addAttribute("priorities", TaskPriority.values());
+        model.addAttribute("comments", taskCommentService.findByTaskId(id));
+        model.addAttribute("commentCount", taskCommentService.countByTaskId(id));
         model.addAttribute("user", user);
         return "tasks/edit";
     }

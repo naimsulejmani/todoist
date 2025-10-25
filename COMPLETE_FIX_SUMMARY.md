@@ -17,6 +17,16 @@
 **Solution**: Created PublicSchemaInitializer
 **File**: LOGIN_FIX.md
 
+### ✅ Issue 4: Board View Template Error (SpEL parsing)
+**Status**: FIXED
+**Solution**: Removed complex stream operations from Thymeleaf template
+**File**: BOARD_VIEW_FIX.md
+
+### ✅ Issue 5: Task Edit Template Error (Quote escaping)
+**Status**: FIXED
+**Solution**: Fixed date format quote escaping in tasks/edit.html
+**File**: TASK_EDIT_FIX.md
+
 ---
 
 ## What You Need to Do NOW
@@ -95,17 +105,21 @@ Once logged in, test these in order:
 3. **DatabaseInitializer.java** - Initializes existing schemas
 4. **schema.sql** - SQL for manual initialization (backup)
 
-### Files Modified (5):
+### Files Modified (7):
 1. **CompanyService.java** - Uses SchemaInitializationService
 2. **BoardController.java** - Added logging
 3. **boards/form.html** - Better error messages
-4. **application.properties** - Fixed configuration
-5. **DatabaseInitializer.java** - Added order
+4. **boards/view.html** - Fixed template SpEL errors
+5. **tasks/edit.html** - Fixed date format escaping
+6. **application.properties** - Fixed configuration
+7. **DatabaseInitializer.java** - Added order
 
-### Documentation Created (3):
+### Documentation Created (5):
 1. **LOGIN_FIX.md** - Companies table fix
 2. **SCHEMA_FIX.md** - Tenant schema fix
 3. **BOARD_PROJECT_FIX.md** - Projects dropdown fix
+4. **BOARD_VIEW_FIX.md** - Board view template fix
+5. **TASK_EDIT_FIX.md** - Task edit template fix
 
 ---
 
@@ -294,12 +308,12 @@ After restart, verify:
 ## File Count
 
 **Java Files**: 33 (3 new)
-**Templates**: 17 (1 modified)
+**Templates**: 17 (3 modified)
 **Config Files**: 4 (1 modified)
-**Documentation**: 8 (3 new)
+**Documentation**: 10 (5 new)
 
-**Total Lines Added**: ~500
-**Issues Fixed**: 3
+**Total Lines Added**: ~600
+**Issues Fixed**: 5
 **Status**: ✅ 100% WORKING
 
 ---

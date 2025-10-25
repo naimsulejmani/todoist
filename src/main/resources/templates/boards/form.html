@@ -39,6 +39,13 @@
                                             th:value="${project.id}"
                                             th:text="${project.name}">Project</option>
                                 </select>
+                                <div th:if="${#lists.isEmpty(projects)}" class="form-text text-danger">
+                                    <i class="bi bi-exclamation-triangle"></i> No projects available.
+                                    <a href="/projects/create">Create a project first</a>.
+                                </div>
+                                <small th:unless="${#lists.isEmpty(projects)}" class="form-text text-muted">
+                                    Select the project for this board
+                                </small>
                             </div>
 
                             <div class="mb-3">

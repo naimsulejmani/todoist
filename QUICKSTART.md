@@ -1,4 +1,4 @@
-# Quick Start Guide - Todoist Multi-Tenant Application
+# Quick Start Guide - Todoist Multi-Tenant ApplicationJDBC exception executing SQL [select c1_0.id,c1_0.active,c1_0.admin_password,c1_0.admin_username,c1_0.created_at,c1_0.name,c1_0.schema_name,c1_0.updated_at from companies c1_0 where c1_0.schema_name=?] [ERROR: relation "companies" does not exist Position: 132] [n/a]; SQL [n/a]
 
 ## ✅ Project Successfully Created!
 

@@ -10,6 +10,7 @@ import dev.naimsulejmani.todoist.service.TaskService;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -21,6 +22,7 @@ import java.util.List;
 @Controller
 @RequestMapping("/boards")
 @RequiredArgsConstructor
+@Slf4j
 public class BoardController {
     private final BoardService boardService;
     private final ProjectService projectService;
@@ -67,13 +69,24 @@ public class BoardController {
         User user = (User) session.getAttribute("user");
         String tenantSchema = (String) session.getAttribute("tenantSchema");
         
+        log.info("Board create form accessed by user: {}, tenant: {}",
+                 user != null ? user.getUsername() : "null", tenantSchema);
+
         if (user == null || !user.getIsAdmin()) {
+            log.warn("Unauthorized access to board create - user: {}, isAdmin: {}",
+                    user != null ? user.getUsername() : "null",
+                    user != null ? user.getIsAdmin() : "n/a");
             return "redirect:/dashboard";
         }
         
         TenantContext.setCurrentTenant(tenantSchema);
+        log.info("Tenant context set to: {}", tenantSchema);
+
+        var projects = projectService.findAllActive();
+        log.info("Found {} projects for tenant {}", projects.size(), tenantSchema);
+
         model.addAttribute("board", new Board());
-        model.addAttribute("projects", projectService.findAllActive());
+        model.addAttribute("projects", projects);
         model.addAttribute("user", user);
         return "boards/form";
     }

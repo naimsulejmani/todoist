@@ -1,20 +1,12 @@
 package dev.naimsulejmani.todoist.service;
 
-import jakarta.persistence.EntityManagerFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.boot.Metadata;
-import org.hibernate.boot.MetadataSources;
-import org.hibernate.boot.registry.StandardServiceRegistry;
-import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
-import org.hibernate.tool.hbm2ddl.SchemaExport;
-import org.hibernate.tool.schema.TargetType;
 import org.springframework.stereotype.Service;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.Statement;
-import java.util.EnumSet;
 
 @Service
 @RequiredArgsConstructor
@@ -109,6 +101,22 @@ public class SchemaInitializationService {
                 CREATE INDEX IF NOT EXISTS idx_tasks_board ON tasks(board_id);
                 CREATE INDEX IF NOT EXISTS idx_tasks_column ON tasks(column_id);
                 CREATE INDEX IF NOT EXISTS idx_tasks_assigned_user ON tasks(assigned_user_id);
+                
+                -- Task Comments table
+                CREATE TABLE IF NOT EXISTS task_comments (
+                    id BIGSERIAL PRIMARY KEY,
+                    content VARCHAR(1000) NOT NULL,
+                    task_id BIGINT NOT NULL,
+                    user_id BIGINT NOT NULL,
+                    active BOOLEAN NOT NULL DEFAULT TRUE,
+                    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    CONSTRAINT fk_comment_task FOREIGN KEY (task_id) REFERENCES tasks(id),
+                    CONSTRAINT fk_comment_user FOREIGN KEY (user_id) REFERENCES users(id)
+                );
+                
+                CREATE INDEX IF NOT EXISTS idx_comments_task ON task_comments(task_id);
+                CREATE INDEX IF NOT EXISTS idx_comments_user ON task_comments(user_id);
+                CREATE INDEX IF NOT EXISTS idx_comments_created ON task_comments(created_at);
                 """;
             
             statement.execute(createTables);

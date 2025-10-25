@@ -90,7 +90,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Simple column loading - in production you'd use AJAX
         document.addEventListener('DOMContentLoaded', function() {
             const boardSelect = document.getElementById('board');
             if (boardSelect.value) {
@@ -99,9 +98,31 @@
         });
 
         function loadColumns(boardId) {
-            // This is a placeholder - you'd implement AJAX call here
-            // For now, just enable the select
-            document.getElementById('column').disabled = !boardId;
+            const columnSelect = document.getElementById('column');
+
+            if (!boardId) {
+                columnSelect.innerHTML = '<option value="">Select board first</option>';
+                columnSelect.disabled = true;
+                return;
+            }
+
+            // Load columns via AJAX
+            fetch('/api/boards/' + boardId + '/columns')
+                .then(response => response.json())
+                .then(columns => {
+                    columnSelect.innerHTML = '<option value="">Select a column</option>';
+                    columns.forEach(column => {
+                        const option = document.createElement('option');
+                        option.value = column.id;
+                        option.textContent = column.name;
+                        columnSelect.appendChild(option);
+                    });
+                    columnSelect.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error loading columns:', error);
+                    columnSelect.innerHTML = '<option value="">Error loading columns</option>';
+                });
         }
     </script>
 </body>

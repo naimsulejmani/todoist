@@ -1,22 +1,18 @@
 package dev.naimsulejmani.todoist.service;
 
 import dev.naimsulejmani.todoist.domain.Company;
-import dev.naimsulejmani.todoist.domain.User;
 import dev.naimsulejmani.todoist.repository.CompanyRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.Statement;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class CompanyService {
     private final CompanyRepository companyRepository;
-    private final DataSource dataSource;
+    private final SchemaInitializationService schemaInitializationService;
 
     public List<Company> findAll() {
         return companyRepository.findAll();
@@ -42,8 +38,8 @@ public class CompanyService {
             throw new RuntimeException("Schema name already exists: " + company.getSchemaName());
         }
 
-        // Create schema for tenant
-        createSchema(company.getSchemaName());
+        // Create schema with tables for tenant
+        schemaInitializationService.createSchemaWithTables(company.getSchemaName());
 
         // Save company
         return companyRepository.save(company);
@@ -62,15 +58,6 @@ public class CompanyService {
         Company company = findById(id);
         company.setActive(false);
         companyRepository.save(company);
-    }
-
-    private void createSchema(String schemaName) {
-        try (Connection connection = dataSource.getConnection();
-             Statement statement = connection.createStatement()) {
-            statement.execute(String.format("CREATE SCHEMA IF NOT EXISTS %s", schemaName));
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to create schema: " + schemaName, e);
-        }
     }
 }
 

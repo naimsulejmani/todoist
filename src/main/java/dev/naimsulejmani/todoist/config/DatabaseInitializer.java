@@ -6,6 +6,7 @@ import dev.naimsulejmani.todoist.service.SchemaInitializationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -13,8 +14,10 @@ import java.util.List;
 /**
  * Initializes database schemas for existing companies on application startup.
  * This ensures that all tenant schemas have the required tables.
+ * Runs after PublicSchemaInitializer.
  */
 @Component
+@Order(2)
 @RequiredArgsConstructor
 @Slf4j
 public class DatabaseInitializer implements CommandLineRunner {

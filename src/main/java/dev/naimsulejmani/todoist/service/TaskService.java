@@ -12,6 +12,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TaskService {
     private final TaskRepository taskRepository;
+    private final BoardColumnService boardColumnService;
 
     public List<Task> findAll() {
         return taskRepository.findAll();
@@ -59,8 +60,7 @@ public class TaskService {
     @Transactional
     public Task moveToColumn(Long taskId, Long columnId) {
         Task task = findById(taskId);
-        BoardColumnService columnService = new BoardColumnService(null);
-        task.setColumn(columnService.findById(columnId));
+        task.setColumn(boardColumnService.findById(columnId));
         return taskRepository.save(task);
     }
 

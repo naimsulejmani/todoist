@@ -30,7 +30,7 @@ A comprehensive multi-tenant task management application built with Spring Boot,
 ## Technology Stack
 
 - **Backend**: Spring Boot 3.5.7
-- **Java Version**: 25
+- **Java Version**: 21 (compiled from Java 25 source)
 - **Database**: PostgreSQL
 - **ORM**: JPA/Hibernate
 - **Template Engine**: Thymeleaf
@@ -40,7 +40,7 @@ A comprehensive multi-tenant task management application built with Spring Boot,
 
 ## Prerequisites
 
-- Java 25 or higher
+- Java 21 or higher (Java 25 recommended for development)
 - Maven 3.6+
 - Docker and Docker Compose (for PostgreSQL)
 
